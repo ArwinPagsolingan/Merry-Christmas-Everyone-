@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas | The Pagsolingan Family</title>
+
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+    font-family:Georgia,serif;
+    color:white;
+    text-align:center;
+    background:linear-gradient(#07152f,#183d68,#a8c9df);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* NIGHT SKY */
+.sky {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+}
+
+.moon {
+    position:absolute;
+    top:65px;
+    right:12%;
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:#fff4c4;
+    box-shadow:0 0 50px #fff4c4,0 0 100px #fff4c488;
+}
+
+.star {
+    position:absolute;
+    color:white;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity:.3}
+    to {opacity:1}
+}
+
+/* FLYING SANTA */
+.santa {
+    position:fixed;
+    top:110px;
+    left:-400px;
+    white-space:nowrap;
+    font-size:42px;
+    z-index:5;
+    pointer-events:none;
+    animation:fly 18s linear infinite;
+    filter:drop-shadow(0 0 12px gold);
+}
+
+@keyframes fly {
+    0% {left:-400px;transform:translateY(0)}
+    25% {transform:translateY(-25px)}
+    50% {transform:translateY(10px)}
+    75% {transform:translateY(-20px)}
+    100% {left:110%;transform:translateY(0)}
+}
+
+/* SNOW */
+.snow {
+    position:fixed;
+    top:-20px;
+    color:white;
+    pointer-events:none;
+    z-index:4;
+    animation:fall linear forwards;
+}
+
+@keyframes fall {
+    to {transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+/* MAIN */
+.container {
+    position:relative;
+    z-index:2;
+    max-width:850px;
+    margin:auto;
+    padding:65px 18px 40px;
+}
+
+h1 {
+    font-size:clamp(42px,8vw,75px);
+    color:#ffe7a2;
+    text-shadow:0 0 20px gold,0 0 45px #ffcf6b;
+    margin:20px 0;
+}
+
+.subtitle {
+    font-size:20px;
+    color:#fff5d8;
+}
+
+.tree {
+    font-size:105px;
+    margin:20px;
+    animation:treeGlow 3s infinite alternate;
+}
+
+@keyframes treeGlow {
+    to {filter:drop-shadow(0 0 25px gold);transform:scale(1.05)}
+}
+
+/* SCENERY */
+.village {
+    font-size:48px;
+    margin:15px 0;
+    line-height:1.6;
+    filter:drop-shadow(0 0 12px #fff2bd);
+}
+
+/* FAMILY PHOTOS */
+.gallery {
+    max-width:480px;
+    margin:25px auto;
+    padding:9px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#fff3b5,#c18b2e,#fff3b5);
+    box-shadow:0 0 35px #ffd36b99;
+}
+
+.gallery img {
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    display:block;
+    border-radius:13px;
+}
+
+.caption {
+    color:#ffe8b0;
+    font-style:italic;
+    margin-top:14px;
+    font-size:18px;
+}
+
+.controls button {
+    margin:12px 5px;
+}
+
+/* GREETING */
+.card {
+    max-width:680px;
+    margin:35px auto;
+    padding:35px 24px;
+    background:#07152fbf;
+    border:1px solid #ffe6a0;
+    border-radius:25px;
+    box-shadow:0 0 35px #ffe6a033;
+    backdrop-filter:blur(8px);
+}
+
+.card h2 {
+    color:#ffe7a2;
+    margin-bottom:22px;
+    font-size:28px;
+}
+
+.card p {
+    line-height:1.9;
+    font-size:17px;
+    color:#fff9ed;
+}
+
+.signature {
+    color:#ffe7a2;
+    font-size:24px;
+    font-style:italic;
+    margin-top:25px;
+    line-height:1.7;
+}
+
+/* BUTTONS */
+button {
+    background:linear-gradient(135deg,#ffe6a0,#bd872b);
+    color:#34200b;
+    border:0;
+    border-radius:30px;
+    padding:13px 22px;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover {
+    transform:scale(1.07);
+    box-shadow:0 0 20px gold;
+}
+
+/* GIFT */
+.gift {
+    font-size:85px;
+    cursor:pointer;
+    display:inline-block;
+    margin-top:20px;
+    animation:bounce 1.5s infinite;
+    filter:drop-shadow(0 0 18px gold);
+}
+
+@keyframes bounce {
+    50% {transform:translateY(-12px)}
+}
+
+#surprise {
+    display:none;
+    color:#ffe7a2;
+    font-size:19px;
+    line-height:1.8;
+    margin-top:20px;
+}
+
+/* MUSIC */
+.music {
+    margin:25px auto;
+}
+
+footer {
+    color:#fff2cf;
+    margin-top:35px;
+    line-height:1.8;
+    font-size:15px;
+}
+
+@media(max-width:600px) {
+    .container {padding-top:120px}
+    .moon {width:65px;height:65px}
+    .tree {font-size:85px}
+    .village {font-size:35px}
+    .gallery img {height:280px}
+    .card {padding:27px 18px}
+    .santa {font-size:32px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky">
+    <div class="moon"></div>
+</div>
+
+<!-- STARS -->
+<script>
+for(let i=0;i<45;i++){
+    let star=document.createElement("span");
+    star.className="star";
+    star.innerHTML="✦";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*65+"%";
+    star.style.fontSize=(8+Math.random()*12)+"px";
+    star.style.animationDelay=Math.random()*3+"s";
+    document.querySelector(".sky").appendChild(star);
+}
+</script>
+
+<!-- SANTA AND REINDEER -->
+<div class="santa">🦌 🦌 🦌 🛷 🎅</div>
+
+<div class="container">
+
+    <h1>Merry Christmas!</h1>
+    <p class="subtitle">From Our Family to Yours ❤️</p>
+
+    <div class="tree">🎄</div>
+
+    <div class="village">
+        🏠 ❄️ 🏡 ❄️ 🏠
+    </div>
+
+    <!-- FAMILY PHOTO SLIDESHOW -->
+    <div class="gallery">
+        <img id="familyPhoto" src="family1.jpg"
+             alt="The Pagsolingan Family">
+    </div>
+
+    <p class="caption">
+        Our Family, Our Greatest Blessing ❤️
+    </p>
+
+    <div class="controls">
+        <button onclick="previousPhoto()">❮ Previous</button>
+        <button onclick="nextPhoto()">Next ❯</button>
+    </div>
+
+    <!-- CHRISTMAS MESSAGE -->
+    <div class="card">
+
+        <h2>Warmest Christmas Wishes!</h2>
+
+        <p>
+            May this Christmas fill your home
+            with love, your heart with happiness,
+            and your life with endless blessings.
+
+            <br><br>
+
+            To our dear friends, thank you for
+            being part of our journey.
+
+            <br><br>
+
+            May the magic of Christmas bring
+            peace, joy, good health and beautiful
+            memories to you and your family.
+
+            <br><br>
+
+            Wishing you a wonderful Christmas
+            and a Happy New Year!
+        </p>
+
+        <div class="signature">
+            With Love ❤️
+            <br>
+            The Pagsolingan Family
+        </div>
+
+        <!-- CHRISTMAS GIFT -->
+        <div class="gift" onclick="openGift()">
+            🎁
+        </div>
+
+        <p style="color:#ffe7a2">
+            Tap the gift for a little surprise!
+        </p>
+
+        <div id="surprise">
+            ✨ A special Christmas wish for you! ✨
+
+            <br><br>
+
+            May your days be filled with love,
+            laughter and countless blessings.
+
+            <br><br>
+
+            God bless you and your family! ❤️
+        </div>
+
+    </div>
+
+    <!-- MUSIC -->
+    <div class="music">
+        <button onclick="toggleMusic()" id="musicButton">
+            🎵 Play Christmas Music
+        </button>
+
+        <audio id="music" loop>
+            <source src="music.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="village">☃️ ❄️ 🎄 ❄️ ☃️</div>
+
+    <footer>
+        Made with ❤️ by
+        <strong>The Pagsolingan Family</strong>
+        <br>
+        Christmas 2026
+        <br>
+        Peace • Love • Happiness
+    </footer>
+
+</div>
+
+<script>
+
+// FAMILY PHOTO SLIDESHOW
+const photos = [
+    "family1.jpg",
+    "family2.jpg",
+    "family3.jpg"
+];
+
+let currentPhoto=0;
+
+function showPhoto(){
+    document.getElementById("familyPhoto").src=photos[currentPhoto];
+}
+
+function nextPhoto(){
+    currentPhoto=(currentPhoto+1)%photos.length;
+    showPhoto();
+}
+
+function previousPhoto(){
+    currentPhoto=(currentPhoto-1+photos.length)%photos.length;
+    showPhoto();
+}
+
+setInterval(nextPhoto,5000);
+
+// CHRISTMAS GIFT
+function openGift(){
+    const gift=document.getElementById("surprise");
+    gift.style.display=
+        gift.style.display==="block"?"none":"block";
+}
+
+// CHRISTMAS MUSIC
+function toggleMusic(){
+    const music=document.getElementById("music");
+    const button=document.getElementById("musicButton");
+
+    if(music.paused){
+        music.play().then(()=>{
+            button.innerHTML="🔇 Pause Music";
+        }).catch(()=>{
+            alert("Please upload music.mp3 to your repository.");
+        });
+    }else{
+        music.pause();
+        button.innerHTML="🎵 Play Christmas Music";
+    }
+}
+
+// FALLING SNOW
+function createSnow(){
+    const snow=document.createElement("div");
+    snow.className="snow";
+    snow.innerHTML=Math.random()>.5?"❄":"❅";
+    snow.style.left=Math.random()*100+"vw";
+    snow.style.fontSize=(10+Math.random()*17)+"px";
+    snow.style.animationDuration=(5+Math.random()*7)+"s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(()=>snow.remove(),12000);
+}
+
+setInterval(createSnow,200);
+
+</script>
+
+</body>
+</html>
