@@ -292,10 +292,16 @@ for(let i=0;i<45;i++){
         Our Family, Our Greatest Blessing ❤️
     </p>
 
-    <div class="controls">
-        <button onclick="previousPhoto()">❮ Previous</button>
-        <button onclick="nextPhoto()">Next ❯</button>
-    </div>
+    <!-- MUSIC -->
+    <div class="music">
+    <button onclick="toggleMusic()" id="musicButton">
+        🎵 Play Christmas Music
+    </button>
+
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+</div>
 
     <!-- CHRISTMAS MESSAGE -->
     <div class="card">
@@ -352,18 +358,7 @@ for(let i=0;i<45;i++){
             God bless you and your family! ❤️
         </div>
 
-    </div>
-
-    <!-- MUSIC -->
-    <div class="music">
-        <button onclick="toggleMusic()" id="musicButton">
-            🎵 Play Christmas Music
-        </button>
-
-        <audio id="music" loop>
-            <source src="music.mp3" type="audio/mpeg">
-        </audio>
-    </div>
+    </div>   
 
     <div class="village">☃️ ❄️ 🎄 ❄️ ☃️</div>
 
